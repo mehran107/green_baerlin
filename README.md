@@ -1,4 +1,8 @@
+Name für die App:
 Mehran Rezai
+0594496
+Kurze Beschreibung des Apps
+
 # Node Express template project
 
 This project is based on a GitLab [Project Template](https://docs.gitlab.com/ee/user/project/#create-a-project-from-a-built-in-template).
