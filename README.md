@@ -1,7 +1,8 @@
 Name für die App:
-Mehran Rezai
-0594496
-Kurze Beschreibung des Apps
+
+Mehran Rezai, 0594496
+
+Kurze Beschreibung des Apps:
 
 # Node Express template project
 
