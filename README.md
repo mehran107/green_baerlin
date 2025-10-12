@@ -1,8 +1,11 @@
-Name für die App:
+Name für die App(vorest): 
+Nicht-nachhaltige Standorte in Berlin
 
 Mehran Rezai, 0594496
+Johannes Huber, 0594626
 
-Kurze Beschreibung des Apps:
+Kurze Beschreibung der App(vorerst):
+Die App soll Standorte in Berlin dokumentieren, die nicht nachhaltig sind, bzw. wo nachhaltige Infrastruktur fehlt.
 
 # Node Express template project
 
