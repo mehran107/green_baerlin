@@ -1,5 +1,5 @@
 Name für die App(vorest): 
-Nicht-nachhaltige Standorte in Berlin
+Green Bearlin
 
 Mehran Rezai, 0594496
 Johannes Huber, 0594626
