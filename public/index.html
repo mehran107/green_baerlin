@@ -1,7 +1,7 @@
 <html lang="de">
 <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
     <title>Screen 3&4</title>
 
 </head>
@@ -11,6 +11,127 @@
 </html>
 <body>
     
+ <div class="parentContainer">
+      <h1>Green Bärlin</h1>
+      <form id="login">
+        <label for="userID"><b>Username</b></label
+        > 
+        <input
+          id="userID"
+          type="text"
+          placeholder="Usename"
+          name="username"
+          required
+        /> 
+
+        <label for="passID"><b>Password</b></label
+        > 
+        <input
+          id="passID"
+          type="password"
+          placeholder="Password"
+          name="password"
+          required
+        />
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+    <hr />
+    <div id="listScreen">
+      <main class="content">
+        <nav>
+          <button class="buttonLogout">Logout</button>
+          <button class="buttonAdd">Add Location</button>
+        </nav>
+        <h1>Green Bärlin</h1>
+        <h3>
+          Willkommen — Deine Stimme zählt: Zeige Orte in Berlin, die
+          nachhaltiger werden müssen.
+        </h3>
+        
+        <!-- <ul class="locations-list-ul">
+  <li class="location-item">
+    <strong>Tempelhofer Feld</strong><br>
+    Tempelhofer Damm 1, 12101 Berlin<br>
+    <div> class = "TempelhoferFeldImage"
+      <img src="images/TempelhoferFeld.jpg"/>
+    </div>
+  </li>
+
+  <li class="location-item">
+    <strong>Gewerbegebiet Marzahn (Eisenacher Straße)</strong><br>
+    Eisenacher Str. 12, 12681 Berlin<br>
+  </li>
+
+  <li class="location-item">
+    <strong>S-Bahnhof Lichterfelde Ost</strong><br>
+    Hindenburgdamm 55, 12203 Berlin<br>
+  </li>
+</ul> -->
+
+<!-- <details> 
+  <summary>Tempelhofer Feld</summary>
+  <p>Tempelhofer Damm 1, 12101 Berlin</p>
+    <img src="images/TempelhoferFeld.jpg" class="TempelhoferFeldImage" alt="Tempelhofer Feld"/>
+</details>
+<details> 
+  <summary>Gewerbegebiet Marzahn</summary>
+  <p>Eisenacher Str. 12, 12681 Berlin</p>
+</details>
+<details> 
+  <summary>S-Bahnhof Lichterfelde Ost</summary>
+  <p>Hindenburgdamm 55, 12203 Berlin</p>
+</details> -->
+<!-- Details-Liste mit Kästchen (ohne Checkboxen) -->
+<section class="locations-boxlist">
+  <h2 class="section-title">Standorte in Berlin</h2>
+
+  <details class="location-box" open>
+    <summary class="location-summary">
+      <span class="summary-text">
+        <strong>Tempelhofer Feld</strong>
+      </span>
+    </summary>
+    <div class="location-body">
+      <img src="images/TempelhoferFeld.jpg" alt="Tempelhofer Feld" class="location-thumb">
+      <p class="location-category"><strong>Adresse:</strong> Tempelhofer Damm 1, 12101 Berlin</p>
+    </div>
+  </details>
+
+  <details class="location-box">
+    <summary class="location-summary">
+      <span class="summary-text">
+        <strong>Gewerbegebiet Marzahn</strong>
+      </span>
+    </summary>
+    <div class="location-body">
+      <p class="location-category"><strong>Adresse:</strong> Eisenacher Str. 12, 12681 Berlin</p>
+    </div>
+  </details>
+
+  <details class="location-box">
+    <summary class="location-summary">
+      <span class="summary-text">
+        <strong>S-Bahnhof Lichterfelde Ost</strong>
+      </span>
+    </summary>
+    <div class="location-body">
+      <p class="location-category"><strong>Adresse:</strong> Hindenburgdamm 55, 12203 Berlin</p>
+    </div>
+  </details>
+</section>
+
+      </main>
+
+      <footer>
+        <p>
+          <a href="https://www.htw-berlin.de/impressum/">Impressum</a>
+          <a href="https://www.htw-berlin.de/datenschutz/">Datenschutzerklärung</a>
+        </p>
+      </footer>
+    </div>
+
 
     <h1>Add Location</h1>
 
