@@ -292,5 +292,115 @@ footer {
     display: block;
     padding: 8px;
   }
+
+
+
 }
 
+
+/* screen 3 & 4 */
+.johannesDiv {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f8f9fb;
+  color: #333;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* Zentriert horizontal */
+  justify-content: center; /* Zentriert vertikal */
+  min-height: 100vh; /* Ganze Höhe des Bildschirms */
+}
+
+/* Überschrift */
+.johannesDiv h1 {
+  color: #2c3e50;
+  border-bottom: 3px solid #0078d7;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+/* Formular */
+.johannesDiv form {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px 25px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Labels und Inputs */
+.johannesDiv label {
+  display: block;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.johannesDiv input[type="text"],
+.johannesDiv input[type="number"],
+.johannesDiv input[type="file"],
+.johannesDiv textarea,
+.johannesDiv select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+.johannesDiv input:focus,
+.johannesDiv textarea:focus,
+.johannesDiv select:focus {
+  border-color: #0078d7;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 120, 215, 0.4);
+}
+
+/* Buttons */
+.johannesDiv button {
+  background-color: #0078d7;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.johannesDiv button[type="button"] {
+  background-color: #ccc;
+  color: #333;
+}
+
+.johannesDiv button:hover {
+  background-color: #005a9e;
+}
+
+.johannesDiv button[type="button"]:hover {
+  background-color: #999;
+}
+
+/* Trennlinie */
+.johannesDiv hr {
+  border: none;
+  border-top: 2px solid #ddd;
+  margin: 50px 0;
+}
+
+/* Bilder */
+.johannesDiv img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+}
