@@ -25,7 +25,7 @@ h1 {
   height: 100vh; /* Volle Viewport-Höhe */
   margin: 0 auto;
   vertical-align: middle;
-  background-color: #030961;
+  background-color: rgb(15, 43, 58);
   overflow: auto;
   padding-top: 1px;
 }
@@ -95,10 +95,18 @@ body {
 }
 
 /* Style the top navigation bar */
+/* Header: title left, nav right */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  gap: 12px;
+}
+
 nav {
-  position: absolute;
-  right: 20px;
-  top: 20px;
+  display: flex;
+  gap: 10px;
 }
 
 /* Style the nav links */
@@ -127,14 +135,17 @@ a:hover {
 .content {
   padding: 20px;
   position: relative;
-  height: 100vh; /* Gleiche Höhe wie erste Seite */
-  text-align: center; /* Zentriert den Inhalt */
+  min-height: 100vh; /* Gleiche Höhe wie erste Seite */
 }
 
 /* Header area with welcome message and buttons */
-.content h1 {
-  color: #0acf00;
-  margin-bottom: 20px;
+
+.green {
+  color: #0acf00; /* hellgrün */
+}
+
+.brown {
+  color: #8B4513; /* braun (SaddleBrown) */
 }
 
 .content h3 {
@@ -208,7 +219,7 @@ footer {
   border-radius: 8px;
   border: 1px solid #eee;
 }
-.location-category{margin:0;color:var(--muted);font-size:1.3rem}
+.location-category{margin:0;color:var(--muted);font-size:1rem}
 .location-desc{margin:6px 0 0 0;color:var(--dark);font-size:0.95rem;max-width:68ch}
 
 /* collapsed summary hover */
@@ -217,14 +228,14 @@ footer {
 /* Responsive Styles */
 @media screen and (max-width: 768px) {
   /* Navigation & Buttons */
+  .site-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
   nav {
-    position: relative;
-    right: auto;
-    top: auto;
-    display: flex;
     justify-content: center;
-    gap: 10px;
-    margin: 20px 0;
   }
 
   .buttonLogout, .buttonAdd {
