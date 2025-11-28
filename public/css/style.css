@@ -1,98 +1,444 @@
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f8f9fb;
-    color: #333;
-    margin: 0;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Universal reset to remove default margins */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  overflow-x: hidden;
+}
 
 h1 {
-    color: #2c3e50;
-    border-bottom: 3px solid #0078d7;
-    padding-bottom: 6px;
-    margin-bottom: 20px;
+  color: #0acf00;
+  margin: 0;
+  padding: 10px 0;
 }
 
-
-form {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 20px 25px;
-    max-width: 600px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    margin-bottom: 40px;
+.loginScreen {
+  height: 100vh; /* Volle Viewport-Höhe */
+  margin: 0 auto;
+  vertical-align: middle;
+  background-color: rgb(15, 43, 58);
+  overflow: auto;
+  padding-top: 1px;
 }
-
-
-label {
-    display: block;
-    font-weight: 600;
-    margin-top: 15px;
+.loginScreen #login {
+  background: #479996;
+  border: 1px solid #eee;
+  padding: 20px;
+  width: 90%;
+  max-width: 400px;
+  margin: 20px auto;
+  border-radius: 8px;
 }
 
 input[type="text"],
-input[type="number"],
-input[type="file"],
-textarea,
-select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    font-size: 14px;
-    margin-top: 5px;
-    box-sizing: border-box;
+input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 8px 0;
+  display: block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px; /* Verhindert Zoom auf Mobile */
 }
-
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: #0078d7;
-    outline: none;
-    box-shadow: 0 0 4px rgba(0,120,215,0.4);
-}
-
 
 button {
-    background-color: #0078d7;
-    border: none;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 8px;
-    margin-top: 20px;
-    margin-right: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-button[type="button"] {
-    background-color: #ccc;
-    color: #333;
+  background-color: #de7621;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 50%;
 }
 
 button:hover {
-    background-color: #005a9e;
+  opacity: 0.8;
 }
 
-button[type="button"]:hover {
-    background-color: #999;
-}
-
+/* Remove spacing from horizontal rule */
 hr {
-    border: none;
-    border-top: 2px solid #ddd;
-    margin: 50px 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  height: 1px;
+  background: transparent;
 }
 
-img {
-    max-width: 100%;  
-    height: auto;      
-    display: block;    
-    margin: 15px auto; 
+.buttonSmaller {
+  background-color: #de7621;
+  color: white;
+  padding: 12px 20px;
+  margin-right: 40px;
+  border: none;
+  cursor: pointer;
+  width: 100px;
+  height: 40px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Style the top navigation bar */
+/* Header: title left, nav right */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  gap: 12px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+}
+
+/* Style the nav links */
+nav a {
+  float: right;
+  display: block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+/* List links */
+a {
+  color: #de7621;
+  padding: 16px;
+  text-decoration: none;
+  display: block;
+}
+/* Change color on hover */
+a:hover {
+  background-color: #ddd;
+  color: black;
+}
+/* Style the content */
+.content {
+  padding: 20px;
+  position: relative;
+  min-height: 100vh; /* Gleiche Höhe wie erste Seite */
+}
+
+/* Header area with welcome message and buttons */
+
+.green {
+  color: #0acf00; /* hellgrün */
+}
+
+.brown {
+  color: #8B4513; /* braun (SaddleBrown) */
+}
+
+/* make span colors specific so they override H1 inheritance */
+.content h1 .green, .site-header h1 .green, h1 .green { color: #0acf00; }
+.content h1 .brown, .site-header h1 .brown, h1 .brown { color: #8B4513; }
+
+.content h3 {
+  margin-bottom: 30px;
+}
+
+#mainScreen {
+  min-height: 100vh; /* Mindesthöhe wie erste Seite */
+  background-color: #fcfdff; /* Gleiche Farbe wie .parentContainer */
+}
+/* Style the footer */
+footer {
+  background-color: #f1f1f1;
+  padding: 2px;
+}
+
+.buttonLogout {
+  width: 100px;
+  color: white;
+  background-color: rgb(190, 45, 45);
+  border-radius: 4px;
+  margin-left: 10px;
+}
+.buttonAdd {
+  width: 120px;
+  border-radius: 4px;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* Modal styles for details/add dialogs */
+.modalOverlay { }
+.modal-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  max-width: 720px;
+  width: 95%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.modal-card input, .modal-card textarea { width: 100%; margin-bottom: 8px; padding: 8px; }
+.modal-card .modal-actions { margin-top: 12px; display:flex; gap:8px; justify-content:flex-end; }
+
+/* Styles für details/summary Kästchen (ohne Checkboxen) */
+.locations-boxlist{display:grid;gap:12px;margin:8px 0}
+.section-title{margin:0 0 8px;color:var(--green);font-size:1.1rem}
+
+/* Card-like details */
+.location-box{
+  background:linear-gradient(180deg,#fff,#fbfffb);
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+  padding:8px;
+  box-shadow:0 4px 10px rgba(10,10,10,0.03);
+  overflow:hidden;
+}
+
+/* summary as header row */
+.location-summary{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+  cursor:pointer;
+  padding:6px 4px;
+  user-select:none;
+}
+
+/* hide default marker */
+.location-box summary::-webkit-details-marker{display:none}
+.location-box summary::marker{display:none}
+
+/* summary text */
+.summary-text{display:inline-block;color:var(--dark);font-size:1rem}
+
+/* expanded content */
+.location-body{
+  display:flex;gap:12px;align-items:flex-start;padding:10px 4px 6px 12px;border-top:1px dashed #f0f0f0;margin-top:8px;
+  flex-wrap:wrap;
+}
+.location-thumb {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+.location-category{margin:0;color:var(--muted);font-size:1rem}
+.location-desc{margin:6px 0 0 0;color:var(--dark);font-size:0.95rem;max-width:68ch}
+
+/* collapsed summary hover */
+.location-summary:hover{background:linear-gradient(90deg,rgba(46,139,87,0.04),transparent);border-radius:8px}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+  /* Navigation & Buttons */
+  .site-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .buttonLogout, .buttonAdd {
+    width: auto;
+    min-width: 100px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  /* Content & Text */
+  .content {
+    padding: 15px;
+  }
+
+  .content h1 {
+    font-size: 24px;
+  }
+
+  .content h3 {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+
+  /* Location Boxes */
+  .location-box {
+    margin: 10px 0;
+  }
+
+  .location-body {
+    flex-direction: column;
+  }
+
+  .location-thumb {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* Small screens */
+@media screen and (max-width: 480px) {
+  .parentContainer #login {
+    width: 95%;
+    padding: 15px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .content h1 {
+    font-size: 20px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  footer {
+    padding: 10px;
+  }
+
+  footer a {
+    display: block;
+    padding: 8px;
+  }
+
+}
+
+.hidden { display: none !important; }
+
+
+/* screen 3 & 4 */
+.johannesDiv {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: rgba(0, 0, 0, 0.05);
+  position: fixed;   /* Macht es zum Overlay/Popup */
+  top: 0;            /* Ganz oben andocken */
+  left: 0;           /* Ganz links andocken */
+  width: 100%;       /* Volle Breite */
+  height: 100%;      /* Volle Höhe */
+  z-index: 1000;     /* Damit es sicher ÜBER allem anderen liegt */
+  overflow: auto;
+  color: #333;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* Zentriert horizontal */
+  justify-content: flex-start; /* Zentriert vertikal */
+  min-height: 50vh; /* Ganze Höhe des Bildschirms */
+}
+
+/* Überschrift */
+.johannesDiv h1 {
+  color: #2c3e50;
+  border-bottom: 3px solid #0078d7;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+/* Formular */
+.johannesDiv form {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px 25px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Labels und Inputs */
+.johannesDiv label {
+  display: block;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.johannesDiv input[type="text"],
+.johannesDiv input[type="number"],
+.johannesDiv input[type="file"],
+.johannesDiv textarea,
+.johannesDiv select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+.johannesDiv input:focus,
+.johannesDiv textarea:focus,
+.johannesDiv select:focus {
+  border-color: #0078d7;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 120, 215, 0.4);
+}
+
+/* Buttons */
+.johannesDiv button {
+  background-color: #0078d7;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.johannesDiv button[type="button"] {
+  background-color: #ccc;
+  color: #333;
+}
+
+.johannesDiv button:hover {
+  background-color: #005a9e;
+}
+
+.johannesDiv button[type="button"]:hover {
+  background-color: #999;
+}
+
+/* Trennlinie */
+.johannesDiv hr {
+  border: none;
+  border-top: 2px solid #ddd;
+  margin: 50px 0;
+}
+
+/* Bilder */
+.johannesDiv img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 15px auto;
 }
