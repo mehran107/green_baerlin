@@ -12,6 +12,8 @@ const cancelUpdateButton = document.getElementById('cancelUpdateButton');
 const updateButton = document.getElementById('updateButton');
 const deleteUpdateButton = document.getElementById('delteUpdateButton');
 const locationBoxes = document.querySelectorAll('.location-box');
+const addSaveButton = document.getElementById('addSaveButton');
+
 
 let isAdmin = false;
 let currentIndex = -1;
@@ -32,6 +34,9 @@ const locations = [
       loginScreen.classList.add('hidden');
       mainScreen.classList.remove('hidden');
       johannesDiv.classList.add('hidden');
+      addLocationButton.classList.remove('hidden');
+      updateButton.classList.remove('hidden');
+      deleteUpdateButton.classList.remove('hidden');
       welcomeMessage.textContent = 'Hallo Mina!';
     } else if (username === 'normalo' && password === 'password') {
       isAdmin = false;
@@ -104,8 +109,6 @@ document.querySelector(".locations-list").addEventListener("click", function(eve
 });
 
 //AddFormular
-
-const addSaveButton = document.getElementById('addSaveButton');
 
 addSaveButton.addEventListener('click', async function(event) {
     event.preventDefault();
