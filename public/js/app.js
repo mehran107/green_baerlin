@@ -19,9 +19,9 @@ let isAdmin = false;
 let currentIndex = -1;
 
 const locations = [
-  {title: "Fahrradweg Alboinstraße" , description: "Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.", category: 'Fahrradweg', street: "Alboinstraße 12", ZIP: "12103", city: "Berlin", lat: 52.46883, lon: 13.37057, photo: "images/Alboinstr.png"},
+  {title: "Fahrradweg Alboinstraße" , description: "Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.", category: 'Fahrrad', street: "Alboinstraße 12", ZIP: "12103", city: "Berlin", lat: 52.46883, lon: 13.37057, photo: "images/Alboinstr.png"},
   {title:'Bahnübergang Wannsee', street:'Reichsbahnstraße 1', ZIP:'14109', city: 'Berlin', category:'OEPNV', photo:'images/PXL_20251029_114728926.jpg', description:'"Bahnübergang zu einem Gleis nicht barrierefrei erreichbar. Um das Gleis zu erreichen muss man den Bahnhof via Tunnel verlassen, um ihn herumgehen und eine rote Überführung via Treppen nutzen. Für Rollstullfahrer, Rentner oder Reisende mit Koffern sehr schlecht."', lat:52.42049, lon:13.17951},
-  {title:'Fahrradweg Oberlandstraße', street:'Oberlandstraße 74', ZIP:'12099', city: 'Berlin', category:'Fahrradweg', description:'Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.', lat:52.46375, lon:13.40595, photo: "images/Oberlandstr.png"}
+  {title:'Fahrradweg Oberlandstraße', street:'Oberlandstraße 74', ZIP:'12099', city: 'Berlin', category:'Fahrrad', description:'Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.', lat:52.46375, lon:13.40595, photo: "images/Oberlandstr.png"}
 ]
 
   loginForm.addEventListener('submit', function(event) {
@@ -119,6 +119,8 @@ addSaveButton.addEventListener('click', async function(event) {
     const hausnummer = document.getElementById('addHausnummerID').value;
     const plz = document.getElementById('addPlzID').value;
     const stadt = document.getElementById('addStadtID').value;
+    const kategorie = document.getElementById('addKategorieID').value;
+    const beschreibung = document.getElementById('addBeschreibungID').value;
 
     // Formularvalidierung
     if (!titel || !strasse || !hausnummer || !plz || !stadt) {
@@ -146,8 +148,8 @@ addSaveButton.addEventListener('click', async function(event) {
             // Neues Location-Objekt erzeugen
             const newLocation = {
                 title: titel,
-                description: "",
-                category: "Unbekannt",
+                description: beschreibung,
+                category: kategorie,
                 street: `${strasse} ${hausnummer}`,
                 ZIP: plz,
                 city: stadt,
