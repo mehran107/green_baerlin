@@ -12,10 +12,13 @@ const cancelUpdateButton = document.getElementById('cancelUpdateButton');
 const updateButton = document.getElementById('updateButton');
 const deleteUpdateButton = document.getElementById('delteUpdateButton');
 const locationBoxes = document.querySelectorAll('.location-box');
+
 let isAdmin = false;
+let currentIndex = -1;
+
 const locations = [
   {title: "Fahrradweg Alboinstraße" , description: "Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.", category: 'Fahrrad', street: "Alboinstraße 12", ZIP: "12103", city: "Berlin", lat: 52.46883, lon: 13.37057, photo: "images/Alboinstr.png"},
-  {title:'Bahnübergang Wannsee', street:'Reichsbahnstraße 1', ZIP:'14109', city: 'Berlin', category:'OEPNV', photo:'images/PXL_20251029_114728926.jpg', description:'Nicht barrierefrei, Umweg nötig', lat:52.42049, lon:13.17951},
+  {title:'Bahnübergang Wannsee', street:'Reichsbahnstraße 1', ZIP:'14109', city: 'Berlin', category:'OEPNV', photo:'images/PXL_20251029_114728926.jpg', description:'"Bahnübergang zu einem Gleis nicht barrierefrei erreichbar. Um das Gleis zu erreichen muss man den Bahnhof via Tunnel verlassen, um ihn herumgehen und eine rote Überführung via Treppen nutzen. Für Rollstullfahrer, Rentner oder Reisende mit Koffern sehr schlecht."', lat:52.42049, lon:13.17951},
   {title:'Fahrradweg Oberlandstraße', street:'Oberlandstraße 74', ZIP:'12099', city: 'Berlin', category:'Fahrrad', description:'Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.', lat:52.46375, lon:13.40595, photo: "images/Oberlandstr.png"}
 ]
 
@@ -39,6 +42,8 @@ const locations = [
       updateButton.classList.add('hidden');
       deleteUpdateButton.classList.add('hidden');
       welcomeMessage.textContent = 'Hallo Normalo!';
+    } else {
+      alert("Bitte gültigen Nutzernamen und Passwort eingeben!")
     }
   });
 
@@ -67,13 +72,22 @@ const locations = [
     johannesDiv.classList.add('hidden');
   });
 
-// Foreach durch die sichtbaren Boxen
-locationBoxes.forEach(function(element, index) {
-  element.addEventListener('click', function() {
+
+// Event-Listener für Location-Box-Klicks
+document.querySelector(".locations-list").addEventListener("click", function(event) {
+    const clickedBox = event.target.closest(".location-box");
+    if (!clickedBox) return;
+
+    currentIndex = Array.from(document.querySelectorAll(".location-box")).indexOf(clickedBox);
+    if (currentIndex === -1) return;
+
+    // Details-Screen öffnen
     johannesDiv.classList.remove('hidden');
     addScreen.classList.add('hidden');
     detailsScreen.classList.remove('hidden');
-    const daten = locations[index];
+
+    const daten = locations[currentIndex];
+
     document.getElementById('updateTitelID').value = daten.title;
     document.getElementById('updateKategorieID').value = daten.category;
     document.getElementById('updateBeschreibungID').value = daten.description;
@@ -83,14 +97,152 @@ locationBoxes.forEach(function(element, index) {
     document.getElementById('latKoordinatenID').value = daten.lat;
     document.getElementById('lonKoordinatenID').value = daten.lon;
     document.getElementById('updateBildID2').src = daten.photo;
-    const eingabeFelder = detailsScreen.querySelectorAll('input, textarea, select');
-    eingabeFelder.forEach(function(feld) {
-        if (isAdmin === true) {
-            feld.disabled = false;
-        } else {
-            feld.disabled = true;
-        }
-    });
-  });
 
+    // Felder sperren für Normalo
+    const eingabeFelder = detailsScreen.querySelectorAll("input, textarea, select");
+    eingabeFelder.forEach(feld => feld.disabled = !isAdmin);
+});
+
+//AddFormular
+
+const addSaveButton = document.getElementById('addSaveButton');
+
+addSaveButton.addEventListener('click', async function(event) {
+    event.preventDefault();
+
+    // required Felder auslesen
+    const titel = document.getElementById('addTitelID').value;
+    const strasse = document.getElementById('addTextID').value;
+    const hausnummer = document.getElementById('addHausnummerID').value;
+    const plz = document.getElementById('addPlzID').value;
+    const stadt = document.getElementById('addStadtID').value;
+
+    // Formularvalidierung
+    if (!titel || !strasse || !hausnummer || !plz || !stadt) {
+        alert("Bitte alle Pflichtfelder ausfüllen!");
+        return;
+    }
+
+    // Adresse für Nominatim
+    const adresse = `${strasse} ${hausnummer} ${plz} ${stadt}`;
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(adresse)}&format=json`;
+
+    try {
+        const response = await fetch(url);
+        if (response.ok) {
+            const data = await response.json();
+
+            if (data.length === 0) {
+                alert("Keine Geokoordinaten gefunden. Bitte Adresse prüfen.");
+                return; // Add-Screen bleibt offen
+            }
+
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+
+            // Neues Location-Objekt erzeugen
+            const newLocation = {
+                title: titel,
+                description: "",
+                category: "Unbekannt",
+                street: `${strasse} ${hausnummer}`,
+                ZIP: plz,
+                city: stadt,
+                lat: lat,
+                lon: lon,
+                photo: "" 
+            };
+
+            // Hinzufügen zu Location-Array
+            locations.push(newLocation);
+
+            // UI aktualisieren
+            const neu = document.createElement("div");
+            neu.className = "location-box";
+            neu.innerHTML = `<span class="summary-text"><strong>${titel}</strong></span>`;
+            document.querySelector(".locations-list").appendChild(neu);
+
+            // Screen schließen
+            johannesDiv.classList.add('hidden');
+
+            alert("Standort erfolgreich hinzugefügt!");
+
+        } else {
+            alert("Fehler bei der Verbindung zum Geo-Service.");
+        }
+    } catch (err) {
+        alert("Serverfehler: " + err.message);
+    }
+
+  
+});
+
+updateButton.addEventListener("click", async function (event) {
+    event.preventDefault();
+
+    // Werte aus Formular auslesen
+    const titel = document.getElementById('updateTitelID').value;
+    const beschreibung = document.getElementById('updateBeschreibungID').value;
+    const kategorie = document.getElementById('updateKategorieID').value;
+    const strasse = document.getElementById('updateStrasseID').value;
+    const plz = document.getElementById('updatePlzID').value;
+    const stadt = document.getElementById('updateStadtID').value;
+
+    const adresse = `${strasse} ${plz} ${stadt}`;
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(adresse)}&format=json`;
+
+    let lat = locations[currentIndex].lat;
+    let lon = locations[currentIndex].lon;
+
+    // Nur neue Koordinaten, wenn Adresse geändert wurde
+    try{
+    const response = await fetch(url);
+    if (response.ok) {
+        const data = await response.json();
+        if (data.length > 0) {
+            lat = parseFloat(data[0].lat);
+            lon = parseFloat(data[0].lon);
+        } else {
+            alert("Adresse ungültig – keine Koordinaten gefunden.");
+            return;
+        }
+    }
+  } catch (err) {
+    alert("Fehler beim Abrufen der Koordinaten: " + err.message);
+    return;
+  }
+
+    // Standort aktualisieren
+    locations[currentIndex] = {
+        ...locations[currentIndex],
+        title: titel,
+        description: beschreibung,
+        category: kategorie,
+        street: strasse,
+        ZIP: plz,
+        city: stadt,
+        lat: lat,
+        lon: lon
+    };
+
+    // Liste im UI auch aktualisieren
+    document.querySelectorAll(".location-box")[currentIndex].innerHTML =
+        `<span class="summary-text"><strong>${titel}</strong></span>`;
+
+    johannesDiv.classList.add("hidden");
+    alert("Standort aktualisiert!");
+});
+
+//Delete
+
+deleteUpdateButton.addEventListener("click", function() {
+    if (!confirm("Standort wirklich löschen?")) return;
+
+    // Aus Array löschen
+    locations.splice(currentIndex, 1);
+
+    // Aus UI löschen
+    document.querySelectorAll(".location-box")[currentIndex].remove();
+
+    johannesDiv.classList.add("hidden");
 });
