@@ -160,10 +160,44 @@ a:hover {
   min-height: 100vh; /* Mindesthöhe wie erste Seite */
   background-color: #fcfdff; /* Gleiche Farbe wie .parentContainer */
 }
-/* Style the footer */
+/* --- FOOTER STYLES --- */
 footer {
   background-color: #f1f1f1;
-  padding: 2px;
+  border-top: 1px solid #ccc;
+  
+  /* Fixierung am Boden */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000;
+  
+  /* Weniger Innenabstand damit der Balken nicht so hoch ist */
+  padding: 10px; 
+}
+
+/* Der Container für die Links (das <p>-Tag) */
+footer p {
+  display: flex;            /* Flexbox sorgt für "nebeneinander" */
+  justify-content: center;  /* Mittig ausrichten */
+  gap: 30px;                /* Abstand zwischen "Impressum" und "Datenschutz" */
+  margin: 0;
+}
+
+/* Die Links selbst */
+footer a {
+  display: inline;          /* WICHTIG: Überschreibt "display: block" von oben */
+  padding: 5px;             /* WICHTIG: Kleinerer Klickbereich statt 16px */
+  font-size: 12px;          /* Kleinere Schrift */
+  color: #555;              /* Dezentes Grau */
+  text-decoration: none;
+  font-weight: normal;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  color: #000;
+  background-color: transparent; /* Kein grauer Hintergrund beim Hovern */
 }
 
 .buttonLogout {
@@ -315,14 +349,6 @@ footer {
     font-size: 18px;
   }
 
-  footer {
-    padding: 10px;
-  }
-
-  footer a {
-    display: block;
-    padding: 8px;
-  }
 
 }
 
