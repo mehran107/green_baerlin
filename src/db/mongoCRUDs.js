@@ -1,8 +1,8 @@
 import { MongoClient,ObjectId } from "mongodb";
 
 // Replace db_user, db_pass, db_name, db_collection
-const db_user = 'myapp_johannes';
-const db_pass = 'gitTjGIWi';
+const db_user = 'myapp_user';
+const db_pass = '7eOIDYQRt';
 const db_name = 'myapp';
 
 const db_usercollection = 'users';
