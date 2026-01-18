@@ -29,18 +29,10 @@ locRouter.get("/:id", async (req, res) => {
   res.status(200).json(location);
 });
 
-//checke nach adminRchten
-function checkAdminRole(req, res, next) {
-  // Beispiel: Rolle wird als Header mitgeschickt (nur minimaler Patch)
-  const role = req.headers['x-role'];
-  if (role !== 'admin') {
-    return res.status(403).send('Forbidden: Admins only');
-  }
-  next();
-}
+
 /*  POST /loc
 */
-locRouter.post("/",checkAdminRole, async (req, res) => {
+locRouter.post("/", async (req, res) => {
   try {
     const location = req.body;
 
@@ -62,7 +54,7 @@ locRouter.post("/",checkAdminRole, async (req, res) => {
 
 /* PUT /loc/:id
    */
-locRouter.put("/:id",checkAdminRole, async (req, res) => {
+locRouter.put("/:id", async (req, res) => {
   try {
     const modified = await updateLocation(req.params.id, req.body);
     if (modified === 0) return res.sendStatus(404);
@@ -75,7 +67,7 @@ locRouter.put("/:id",checkAdminRole, async (req, res) => {
 
 /* DELETE /loc/:id
     */
-locRouter.delete("/:id",checkAdminRole ,async (req, res) => {
+locRouter.delete("/:id" ,async (req, res) => {
   try {
     const deleted = await deleteLocation(req.params.id);
     if (deleted === 0) return res.sendStatus(404);
