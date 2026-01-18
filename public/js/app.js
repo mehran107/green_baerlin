@@ -199,7 +199,7 @@ addSaveButton.addEventListener('click', async function(event) {
             // Hinzufügen zu Location-Array
             await fetch('/loc', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: { 'Content-Type': 'application/json' ,'x-role': 'admin'},
               body: JSON.stringify(newLocation)
             });
 
@@ -263,7 +263,7 @@ updateButton.addEventListener("click", async function (event) {
 
     await fetch(`/loc/${id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json','x-role': 'admin' },
       body: JSON.stringify({
         title: titel,
         description: beschreibung,
@@ -291,7 +291,7 @@ deleteUpdateButton.addEventListener("click", async function() {
     const id = locations[currentIndex]._id;
 
     await fetch(`/loc/${id}`, {
-      method: 'DELETE'
+      method: 'DELETE', headers:{'x-role': 'admin'}
     });
 
     await loadLocations();
