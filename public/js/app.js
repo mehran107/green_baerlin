@@ -18,39 +18,77 @@ const addSaveButton = document.getElementById('addSaveButton');
 let isAdmin = false;
 let currentIndex = -1;
 
-const locations = [
-  {title: "Fahrradweg Alboinstraße" , description: "Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.", category: 'Fahrradweg', street: "Alboinstraße 12", ZIP: "12103", city: "Berlin", lat: 52.46883, lon: 13.37057, photo: "images/Alboinstr.png"},
-  {title:'Bahnübergang Wannsee', street:'Reichsbahnstraße 1', ZIP:'14109', city: 'Berlin', category:'OEPNV', photo:'images/PXL_20251029_114728926.jpg', description:'"Bahnübergang zu einem Gleis nicht barrierefrei erreichbar. Um das Gleis zu erreichen muss man den Bahnhof via Tunnel verlassen, um ihn herumgehen und eine rote Überführung via Treppen nutzen. Für Rollstullfahrer, Rentner oder Reisende mit Koffern sehr schlecht."', lat:52.42049, lon:13.17951},
-  {title:'Fahrradweg Oberlandstraße', street:'Oberlandstraße 74', ZIP:'12099', city: 'Berlin', category:'Fahrradweg', description:'Fahrradweg führt plötzlich in die engen Straße. Es gibt keine Markierungen oder Schilder, die den Übergang anzeigen.', lat:52.46375, lon:13.40595, photo: "images/Oberlandstr.png"}
-]
+let locations=[]
 
-  loginForm.addEventListener('submit', function(event) {
-    event.preventDefault(); // Verhindert das Neuladen der Seite
-    console.log("Login-Button wurde gedrückt!");
-    const username = document.getElementById('userID').value;
-    const password = document.getElementById('passID').value;
-    if (username === 'admina' && password === 'password') {
-      isAdmin = true;
-      loginScreen.classList.add('hidden');
-      mainScreen.classList.remove('hidden');
-      johannesDiv.classList.add('hidden');
+//lade locations aus backend
+async function loadLocations() {
+  const res = await fetch('/loc');
+  const data = await res.json();
+
+  locations = data;
+
+  const list = document.getElementById("locationsContainer");
+  list.innerHTML = "";
+
+
+  locations.forEach(loc => {
+    const box = document.createElement("div");
+    box.className = "location-box";
+    box.innerHTML = `<span class="summary-text"><strong>${loc.title}</strong></span>`;
+    list.appendChild(box);
+  });
+}
+
+  loginForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const username = document.getElementById('userID').value;
+  const password = document.getElementById('passID').value;
+
+  try {
+    const res = await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    if (res.status === 401) {
+      alert("Login fehlgeschlagen");
+      return;
+    }
+
+    if (!res.ok) {
+      alert("Serverfehler");
+      return;
+    }
+
+    const user = await res.json();
+
+    isAdmin = user.role === 'admin';
+
+    loginScreen.classList.add('hidden');
+    mainScreen.classList.remove('hidden');
+    johannesDiv.classList.add('hidden');
+
+    welcomeMessage.textContent = `Hallo ${user.name}!`;
+
+    if (isAdmin) {
       addLocationButton.classList.remove('hidden');
       updateButton.classList.remove('hidden');
       deleteUpdateButton.classList.remove('hidden');
-      welcomeMessage.textContent = 'Hallo Mina!';
-    } else if (username === 'normalo' && password === 'password') {
-      isAdmin = false;
-      loginScreen.classList.add('hidden');
-      mainScreen.classList.remove('hidden');
-      johannesDiv.classList.add('hidden');
+    } else {
       addLocationButton.classList.add('hidden');
       updateButton.classList.add('hidden');
       deleteUpdateButton.classList.add('hidden');
-      welcomeMessage.textContent = 'Hallo Normalo!';
-    } else {
-      alert("Bitte gültigen Nutzernamen und Passwort eingeben!")
     }
-  });
+
+    await loadLocations(); // ⬅ Locations aus DB laden
+
+  } catch (err) {
+    alert("Server nicht erreichbar");
+  }
+});
+
 
   logoutButton.addEventListener('click', function(event) {
     event.preventDefault();
@@ -159,13 +197,16 @@ addSaveButton.addEventListener('click', async function(event) {
             };
 
             // Hinzufügen zu Location-Array
-            locations.push(newLocation);
+            await fetch('/loc', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(newLocation)
+            });
 
-            // UI aktualisieren
-            const neu = document.createElement("div");
-            neu.className = "location-box";
-            neu.innerHTML = `<span class="summary-text"><strong>${titel}</strong></span>`;
-            document.querySelector(".locations-list").appendChild(neu);
+            await loadLocations();
+
+
+          
 
             // Screen schließen
             johannesDiv.classList.add('hidden');
@@ -218,36 +259,42 @@ updateButton.addEventListener("click", async function (event) {
   }
 
     // Standort aktualisieren
-    locations[currentIndex] = {
-        ...locations[currentIndex],
+    const id = locations[currentIndex]._id;
+
+    await fetch(`/loc/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
         title: titel,
         description: beschreibung,
         category: kategorie,
         street: strasse,
         ZIP: plz,
         city: stadt,
-        lat: lat,
-        lon: lon
-    };
+        lat,
+        lon
+      })
+    });
 
-    // Liste im UI auch aktualisieren
-    document.querySelectorAll(".location-box")[currentIndex].innerHTML =
-        `<span class="summary-text"><strong>${titel}</strong></span>`;
-
+    await loadLocations();
     johannesDiv.classList.add("hidden");
     alert("Standort aktualisiert!");
+
 });
 
 //Delete
 
-deleteUpdateButton.addEventListener("click", function() {
+deleteUpdateButton.addEventListener("click", async function() {
     if (!confirm("Standort wirklich löschen?")) return;
 
     // Aus Array löschen
-    locations.splice(currentIndex, 1);
+    const id = locations[currentIndex]._id;
 
-    // Aus UI löschen
-    document.querySelectorAll(".location-box")[currentIndex].remove();
+    await fetch(`/loc/${id}`, {
+      method: 'DELETE'
+    });
 
+    await loadLocations();
     johannesDiv.classList.add("hidden");
+
 });
