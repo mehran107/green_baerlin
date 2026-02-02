@@ -468,3 +468,53 @@ footer a:hover {
   display: block;
   margin: 15px auto;
 }
+
+
+
+/* 1. Der Container */
+.map-layout {
+  display: flex;       
+  height: 600px;        
+  gap: 20px;            
+  margin-top: 20px;   
+}
+
+/* 2. Die Karte 2:3 */
+#map {
+  flex: 2;           
+  height: 100%;         
+  border-radius: 8px;
+  z-index: 1;           
+}
+
+/* 3. Die Liste 1:3 */
+.locations-list {
+  flex: 1;           
+  height: 100%;         
+  overflow-y: auto;     
+}
+
+
+/* die Bewegung: Boden -> Luft -> Boden */
+@keyframes huepfen {
+    0%, 100% { margin-top: -41px; }
+    50%      { margin-top: -65px; }
+}
+
+/* Marker Highlight Effekt */
+.marker-highlight {
+    filter: hue-rotate(-90deg); 
+    z-index: 1000 !important;    
+    animation: huepfen 0.5s ease-in-out infinite; 
+}
+
+
+/* --- FIX FÜR LEAFLET ZOOM BUTTONS --- */
+.leaflet-control-zoom a {
+    padding: 0 !important; 
+    box-sizing: content-box !important;
+    color: black !important;        
+    display: flex !important;   
+    align-items: center;         
+    justify-content: center;  
+}
