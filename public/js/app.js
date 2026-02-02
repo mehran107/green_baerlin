@@ -100,6 +100,10 @@ loginForm.addEventListener("submit", async function (event) {
 });
 
 function initMap() {
+  if (map) {
+    map.remove();
+    map = null;
+  }
   // Karte in das DIV mit der ID "map" zeichnen
   // Berlin Koordinaten [52.52, 13.405]
   map = L.map("map").setView([52.52, 13.405], 12);
